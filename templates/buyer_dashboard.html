@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <div>
+            <h2>Buyer Dashboard</h2>
+            <p style="color: #666; margin-top: 5px;">Browse and purchase quality products</p>
+        </div>
+    </div>
+    
+    <div class="products-grid">
+        {% if products %}
+            {% for product in products %}
+            <div class="product-card">
+                {% if product.image %}
+                <img src="{{ url_for('static', filename='uploads/' + product.image) }}" alt="{{ product.name }}">
+                {% else %}
+                <div class="no-image">No Image</div>
+                {% endif %}
+                
+                <div class="product-info">
+                    <h3>{{ product.name }}</h3>
+                    <p class="description">{{ product.description }}</p>
+                    <p class="price">₹{{ "%.2f"|format(product.price) }}</p>
+                    
+                    <a href="/buyer/checkout/{{ product.id }}" class="btn btn-success">🛒 Buy Now</a>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-state">
+                <div style="font-size: 64px; margin-bottom: 20px;">🛍️</div>
+                <p>No products available at the moment.</p>
+                <p style="color: #999; font-size: 16px;">Check back later for new listings!</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
